@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-fsm-log
+  version: "6.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-fsm-log/django_fsm_log-${{ version }}.tar.gz
+  sha256: eb6511da626c1d2c8aab26ed2fab987386e2975fe30cf61104d0ff6172ed78db
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-vcs
+  run:
+    - django-fsm-2
+    - python >=${{ python_min }}
+    - django >=4.2
+    - django-appconf
+
+tests:
+  - python:
+      imports:
+        - django_fsm_log
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Logging for django-fsm
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/gizmag/django-fsm-log
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - cshaley
